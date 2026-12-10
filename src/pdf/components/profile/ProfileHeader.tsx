@@ -14,7 +14,8 @@ import type { Profile } from "@/utils/descriptor";
 
 const styles = StyleSheet.create({
   header: {
-    marginBottom: 28,
+    marginTop: 6,
+    marginBottom: 36,
   },
   profileMain: {
     flexDirection: "row",

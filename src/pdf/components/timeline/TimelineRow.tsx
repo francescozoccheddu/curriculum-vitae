@@ -57,6 +57,7 @@ export function TimelineRow(p: Readonly<{ row: Row; descriptor: Descriptor }>) {
       <View
         style={[
           styles.rowContent,
+          row.nextDepth === 0 ? { paddingBottom: ROW_GAP + 2 } : {},
           row.depth === 1 ? { paddingLeft: CHILD_INDENT } : {},
         ]}
       >

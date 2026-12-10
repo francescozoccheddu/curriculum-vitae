@@ -29,9 +29,9 @@ const styles = StyleSheet.create({
   },
   updatedOn: {
     position: "absolute",
-    top: PAGE_PADDING_V - 14,
+    top: PAGE_PADDING_V - 2,
     right: PAGE_PADDING_H,
-    fontSize: 6.5,
+    fontSize: 6.25,
     color: SUBTLE,
   },
 });
