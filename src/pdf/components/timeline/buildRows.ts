@@ -5,7 +5,6 @@ export type Row = Readonly<{
   key: string;
   point: Point;
   depth: 0 | 1;
-  prevDepth: 0 | 1 | undefined;
   nextDepth: 0 | 1 | undefined;
   isFirst: boolean;
   isLast: boolean;
@@ -35,12 +34,10 @@ export function buildRows(history: readonly FirstLevelPoint[]): Row[] {
   });
   return intermediate.map((row, i) => {
     const year = row.depth === 0 ? formatYears(row.point) : null;
-    const prevRow = intermediate[i - 1];
     const nextRow = intermediate[i + 1];
     return {
       ...row,
       year,
-      prevDepth: prevRow?.depth,
       nextDepth: nextRow?.depth,
       isFirst: i === 0,
       isLast: i === intermediate.length - 1,
