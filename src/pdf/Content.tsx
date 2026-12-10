@@ -67,7 +67,7 @@ export function Content(p: ContentProps) {
         <Footer hideLegalText={flags["no-legal-text"] === true} />
         {flags["use-updated-date"] ? (
           <Text style={styles.updatedOn}>
-            Updated on {updatedDateFormat.format(generatedAt)}
+            Current as of {updatedDateFormat.format(generatedAt)}
           </Text>
         ) : null}
         {descriptor.profile ? (

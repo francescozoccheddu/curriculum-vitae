@@ -6,10 +6,9 @@ export const pdfFlagDefs = {
   "no-skills": { description: "Hide the skills section" },
   "no-projects": { description: "Hide the projects section" },
   "no-picture": { description: "Hide the profile picture" },
-  "no-private-contacts": {
-    description: "Hide the email address and phone number",
-  },
-  "use-birthdate": { description: "Show the date of birth instead of the age" },
+  "no-phone": { description: "Hide the phone number" },
+  "no-email": { description: "Hide the email address" },
+  "use-birthdate": { description: "Show the birth year instead of the age" },
   "use-updated-date": {
     description: "Show the generation date on the first page",
   },

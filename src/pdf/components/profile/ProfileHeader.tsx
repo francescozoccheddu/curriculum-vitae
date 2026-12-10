@@ -74,11 +74,6 @@ const styles = StyleSheet.create({
   },
 });
 
-const birthDateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-});
-
 function computeAge(birth: Date, now: Date): number {
   let age = now.getFullYear() - birth.getUTCFullYear();
   const hadBirthday =
@@ -101,7 +96,7 @@ export function ProfileHeader(
     const birth = new Date(profile.birthDate);
     if (Number.isFinite(birth.getTime())) {
       birthInfo = flags["use-birthdate"]
-        ? birthDateFormat.format(birth)
+        ? String(birth.getUTCFullYear())
         : `${computeAge(birth, generatedAt)} years old`;
     }
   }
@@ -136,7 +131,8 @@ export function ProfileHeader(
       {profile.contacts ? (
         <Contacts
           contacts={profile.contacts}
-          hidePrivateContacts={flags["no-private-contacts"] === true}
+          hidePhone={flags["no-phone"] === true}
+          hideEmail={flags["no-email"] === true}
         />
       ) : null}
     </View>

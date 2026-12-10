@@ -34,13 +34,16 @@ const styles = StyleSheet.create({
 });
 
 export function Contacts(
-  p: Readonly<{ contacts: ContactsData; hidePrivateContacts: boolean }>,
+  p: Readonly<{
+    contacts: ContactsData;
+    hidePhone: boolean;
+    hideEmail: boolean;
+  }>,
 ) {
   const { email, phone, github, linkedin } = p.contacts;
   const items: [icon: string, value: string, href: string][] = [];
-  if (!p.hidePrivateContacts && email)
-    items.push([emailIcon, email, `mailto:${email}`]);
-  if (!p.hidePrivateContacts && phone) {
+  if (!p.hideEmail && email) items.push([emailIcon, email, `mailto:${email}`]);
+  if (!p.hidePhone && phone) {
     const number = `${phone.prefix ? `${phone.prefix} ` : ""}${phone.number}`;
     items.push([phoneIcon, number, `tel:${number.replace(/ /g, "")}`]);
   }
@@ -56,7 +59,7 @@ export function Contacts(
       `linkedin.com/in/${linkedin}`,
       `https://www.linkedin.com/in/${linkedin}`,
     ]);
-  if (p.hidePrivateContacts && items.length === 0) return null;
+  if ((p.hidePhone || p.hideEmail) && items.length === 0) return null;
   return (
     <View style={styles.contacts}>
       {items.map(([icon, value, href]) => (
