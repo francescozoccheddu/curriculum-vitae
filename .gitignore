@@ -1,0 +1,18 @@
+# cache
+node_modules
+*.tsbuildinfo
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# output
+**.pdf
+
+# lefthook
+.lefthookrc

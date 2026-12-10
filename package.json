@@ -1,0 +1,48 @@
+{
+  "name": "curriculum-vitae",
+  "description": "My curriculum vitae",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/francescozoccheddu/curriculum-vitae.git"
+  },
+  "author": "Francesco Zoccheddu",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/francescozoccheddu/curriculum-vitae/issues"
+  },
+  "homepage": "https://github.com/francescozoccheddu/curriculum-vitae#readme",
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "bun --watch src/scripts/export-pdf.ts data/cv.json cv.pdf",
+    "start": "bun src/scripts/export-pdf.ts data/cv.json cv.pdf",
+    "lint": "tsc --noEmit && biome check",
+    "icon-scaler": "bun src/scripts/icon-scaler.ts data/cv.json",
+    "export-descriptor-schema": "bun src/scripts/export-descriptor-schema.ts schema/descriptor.json"
+  },
+  "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
+    "cac": "^7.1.1",
+    "open": "^11.0.4",
+    "ora": "^10.0.0",
+    "react": "^19.3.1",
+    "remeda": "^2.62.4",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@tsconfig/strictest": "^2.0.9",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "lefthook": "^2.3.2",
+    "type-fest": "^6.0.3",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.3.10"
+  }
+}
